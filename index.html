@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIANOTTX STUDIO | High-Retention Video & Visual Strategy</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne for punchy headers & Inter for clean text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        studio: {
+                            bg: '#0A0A0A',
+                            card: '#121212',
+                            border: '#1F1F1F',
+                            text: '#F5F5F0',
+                            muted: '#8E8E8E',
+                            gold: '#D4AF37',
+                            goldMuted: '#9A7B2C',
+                            goldGlow: 'rgba(212, 175, 55, 0.15)'
+                        }
+                    },
+                    fontFamily: {
+                        syne: ['Syne', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #F5F5F0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            selection-background-color: #D4AF37;
+            selection-color: #0A0A0A;
+        }
+
+        ::selection {
+            background: #D4AF37;
+            color: #0A0A0A;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 2px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        .font-syne {
+            font-family: 'Syne', sans-serif;
+        }
+
+        /* Subtle ambient grid */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+
+        /* Phone frame glow on hover */
+        .reel-card {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+        .reel-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 20px 40px -15px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Video element cover transition */
+        .reel-video {
+            transition: opacity 0.5s ease;
+        }
+
+        /* Text glow effect */
+        .gold-glow-text {
+            text-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+        }
+
+        /* Modal backdrop blur */
+        .modal-blur {
+            backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="bg-studio-bg text-studio-text antialiased bg-grid-pattern">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-studio-bg/80 backdrop-blur-md border-b border-studio-border/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+            <!-- Brand Signature -->
+            <a href="#" class="group flex items-center space-x-2">
+                <span class="font-syne font-extrabold text-2xl tracking-[0.2em] text-studio-text group-hover:text-studio-gold transition-colors">
+                    GIANOTTX<span class="text-studio-gold font-normal">.</span>
+                </span>
+                <span class="text-[9px] uppercase tracking-[0.3em] text-studio-muted border-l border-studio-border pl-3 font-light hidden sm:inline-block">STUDIO</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-x-12 text-xs uppercase tracking-[0.2em] font-medium text-studio-muted">
+                <a href="#comercial" class="hover:text-studio-text transition-colors">Comercial</a>
+                <a href="#creativos" class="hover:text-studio-text transition-colors">Proyectos Creativos</a>
+                <a href="#enfoque" class="hover:text-studio-text transition-colors">Estrategia</a>
+            </nav>
+
+            <!-- CTA Direct Action -->
+            <div class="flex items-center space-x-4">
+                <a href="https://wa.me/595994362789?text=Hola%20GIANOTTX%20STUDIO%2C%20vi%20tu%20portfolio%20y%20quiero%20cotizar%20un%20proyecto..." 
+                   target="_blank"
+                   class="bg-transparent border border-studio-gold/60 text-studio-gold hover:bg-studio-gold hover:text-studio-bg text-xs uppercase tracking-[0.2em] px-5 py-2.5 transition-all duration-300 font-medium rounded-xs shadow-[0_0_15px_rgba(212,175,55,0.1)] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]">
+                    <i class="fa-brands fa-whatsapp text-sm mr-1.5"></i> Cotizar
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-6 max-w-7xl mx-auto">
+        <!-- Ambient lighting background gradient -->
+        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-studio-gold/5 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="relative z-10 text-center max-w-4xl mx-auto space-y-8">
+            <div class="inline-flex items-center space-x-2 border border-studio-border bg-studio-card/80 px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.25em] text-studio-gold">
+                <span class="w-2 h-2 rounded-full bg-studio-gold animate-pulse"></span>
+                <span>Producción Audiovisual de Alta Retención</span>
+            </div>
+
+            <h1 class="font-syne text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[0.95] text-studio-text">
+                GIANOTTX<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-studio-text via-studio-gold to-studio-text gold-glow-text">
+                    STUDIO
+                </span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-sm md:text-base font-light text-zinc-300 leading-relaxed tracking-wide">
+                Especializado en formato <span class="text-studio-text font-normal">Reels y TikTok</span>. Fusionamos narrativa cinematográfica, estructura de guion comercial y cortes estratégicos de <span class="text-studio-gold font-normal">A-Roll / B-Roll</span> diseñados para captar la atención en los primeros 3 segundos.
+            </p>
+
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#comercial" class="w-full sm:w-auto bg-studio-text text-studio-bg hover:bg-studio-gold hover:text-studio-bg px-8 py-4 text-xs uppercase tracking-[0.25em] font-semibold transition-all duration-300">
+                    Ver Proyectos Comerciales
+                </a>
+                <a href="#creativos" class="w-full sm:w-auto border border-studio-gold/40 text-studio-text hover:bg-studio-gold hover:text-studio-bg px-8 py-4 text-xs uppercase tracking-[0.25em] transition-all duration-300">
+                    Cortes Creativos / B-Roll
+                </a>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="pt-16 grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-studio-border/60 text-left">
+                <div>
+                    <span class="font-syne text-2xl md:text-3xl font-bold text-studio-gold block">9:16</span>
+                    <span class="text-[11px] uppercase tracking-widest text-studio-muted font-light">Especialidad Vertical</span>
+                </div>
+                <div>
+                    <span class="font-syne text-2xl md:text-3xl font-bold text-studio-text block">&lt; 2.5s</span>
+                    <span class="text-[11px] uppercase tracking-widest text-studio-muted font-light">Gancho de Retención</span>
+                </div>
+                <div>
+                    <span class="font-syne text-2xl md:text-3xl font-bold text-studio-text block">A+B Roll</span>
+                    <span class="text-[11px] uppercase tracking-widest text-studio-muted font-light">Ritmo Dinámico</span>
+                </div>
+                <div>
+                    <span class="font-syne text-2xl md:text-3xl font-bold text-studio-gold block">100%</span>
+                    <span class="text-[11px] uppercase tracking-widest text-studio-muted font-light">Enfoque Comercial</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: Proyectos -->
+    <section id="comercial" class="py-24 px-6 max-w-7xl mx-auto border-t border-studio-border">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 space-y-4 md:space-y-0">
+            <div>
+                <span class="text-xs uppercase tracking-[0.3em] text-studio-gold font-medium block mb-2">// GIANOTTX STUDIO</span>
+                <h2 class="font-syne text-3xl md:text-5xl font-bold tracking-tight text-studio-text">Proyectos Comerciales</h2>
+            </div>
+            <p class="text-xs text-studio-muted max-w-md font-light leading-relaxed">
+                Videos concebidos para convertir. Clic en cualquier Reel para ver la estrategia de guion, estructura de hook y métricas del proyecto.
+            </p>
+        </div>
+
+        <!-- 9:16 Reel Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="commercial-grid">
+            <!-- Injected via JavaScript -->
+        </div>
+    </section>
+
+    <!-- SECTION 2: Proyectos Personales / Creativos (Sin restricciones de Instagram) -->
+    <section id="creativos" class="py-24 px-6 max-w-7xl mx-auto border-t border-studio-border bg-studio-card/30">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 space-y-4 md:space-y-0">
+            <div>
+                <div class="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.3em] text-studio-gold font-medium block mb-2">
+                    <i class="fa-solid fa-bolt text-xs"></i>
+                    <span>// Director's Cut & B-Rolls</span>
+                </div>
+                <h2 class="font-syne text-3xl md:text-5xl font-bold tracking-tight text-studio-text">Proyectos Creativos & Libres</h2>
+            </div>
+            <p class="text-xs text-studio-muted max-w-md font-light leading-relaxed">
+                Material libre de las limitaciones de derechos de autor o formato de Instagram. Edición pura, diseño de sonido cinemático y prueba de color.
+            </p>
+        </div>
+
+        <!-- Horizontal/Vertical Hybrid Creative Showcase Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="creative-grid">
+            <!-- Injected via JavaScript -->
+        </div>
+    </section>
+
+    <!-- SECTION 3: Estrategia y Enfoque de Contenido -->
+    <section id="enfoque" class="py-24 px-6 max-w-7xl mx-auto border-t border-studio-border">
+        <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <span class="text-xs uppercase tracking-[0.3em] text-studio-gold font-medium">// Filosofía de Producción</span>
+            <h2 class="font-syne text-3xl md:text-4xl font-bold text-studio-text">No es solo grabar. Es saber retener.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Pillar 1 -->
+            <div class="bg-studio-card border border-studio-border p-8 rounded-xs space-y-4 hover:border-studio-gold/50 transition-colors">
+                <div class="w-12 h-12 bg-studio-bg border border-studio-border flex items-center justify-center text-studio-gold font-syne font-bold text-xl">
+                    01
+                </div>
+                <h3 class="font-syne text-xl font-bold text-studio-text">El Hook de 2.5 Segundos</h3>
+                <p class="text-xs text-zinc-300 font-light leading-relaxed">
+                    Diseñamos los primeros cuadros con movimiento estratégico de cámara, preguntas de quiebre o cortes de audio sutiles para evitar que el usuario haga swipe.
+                </p>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="bg-studio-card border border-studio-border p-8 rounded-xs space-y-4 hover:border-studio-gold/50 transition-colors">
+                <div class="w-12 h-12 bg-studio-bg border border-studio-border flex items-center justify-center text-studio-gold font-syne font-bold text-xl">
+                    02
+                </div>
+                <h3 class="font-syne text-xl font-bold text-studio-text">Estructura A-Roll / B-Roll</h3>
+                <p class="text-xs text-zinc-300 font-light leading-relaxed">
+                    Balanceamos la voz o mensaje directo (A-Roll) con dinámicas de recursos visuales y texturas en detalle (B-Roll) para mantener el ritmo alto constante.
+                </p>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="bg-studio-card border border-studio-border p-8 rounded-xs space-y-4 hover:border-studio-gold/50 transition-colors">
+                <div class="w-12 h-12 bg-studio-bg border border-studio-border flex items-center justify-center text-studio-gold font-syne font-bold text-xl">
+                    03
+                </div>
+                <h3 class="font-syne text-xl font-bold text-studio-text">Diseño de Sonido Comercial</h3>
+                <p class="text-xs text-zinc-300 font-light leading-relaxed">
+                    Swooshes, risers y efectos orgánicos colocados exactamente en cada transición para amplificar el valor percibido del producto o servicio.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Direct CTA -->
+    <footer class="border-t border-studio-border bg-studio-card/50 py-20 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0">
+            <div class="space-y-2 text-center md:text-left">
+                <span class="font-syne font-extrabold text-3xl tracking-[0.2em] text-studio-text block">
+                    GIANOTTX<span class="text-studio-gold">.</span>
+                </span>
+                <p class="text-xs text-studio-muted font-light">¿Tenés un proyecto o querés escalar el contenido de tu marca?</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <span class="text-xs tracking-wide text-studio-muted"><i class="fa-solid fa-location-dot text-studio-gold mr-2"></i>Ciudad del Este - Paraguay</span>
+                <a href="mailto:neryrgg@gmail.com" class="text-xs tracking-wide text-studio-muted hover:text-studio-text transition-colors">
+                    <i class="fa-regular fa-envelope text-base mr-2"></i>neryrgg@gmail.com
+                </a>
+                <a href="https://www.instagram.com/gianottx__/" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-widest text-studio-muted hover:text-studio-text transition-colors">
+                    <i class="fa-brands fa-instagram text-base mr-2"></i>@GIANOTTX__
+                </a>
+                <a href="https://wa.me/595994362789?text=Hola%20GIANOTTX%20STUDIO%2C%20quiero%20cotizar%20un%20proyecto..." 
+                   target="_blank"
+                   class="bg-studio-gold text-black font-bold text-xs uppercase tracking-[0.25em] px-8 py-4 hover:bg-white transition-colors duration-300 flex items-center space-x-2">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Iniciar Conversación por WhatsApp</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-16 mt-12 border-t border-studio-border/40 flex flex-col sm:flex-row justify-between items-center gap-3 text-[10px] uppercase tracking-widest text-studio-muted font-light">
+            <p>&copy; 2026 GIANOTTX STUDIO. Todos los derechos reservados.</p>
+            <p>High-Retention Video Production</p>
+        </div>
+    </footer>
+
+    <!-- VIDEO BREAKDOWN MODAL -->
+    <div id="video-modal" class="fixed inset-0 z-50 modal-blur bg-black/80 flex items-center justify-center p-4 md:p-8 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-studio-card border border-studio-border max-w-4xl w-full max-h-[90vh] overflow-y-auto rounded-xs shadow-2xl relative flex flex-col md:flex-row">
+            
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-20 text-studio-text hover:text-studio-gold bg-black/60 w-10 h-10 rounded-full flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- Video Player Box (Left/Top) -->
+            <div class="w-full md:w-1/2 bg-black flex items-center justify-center relative min-h-[400px]">
+                <video id="modal-video-player" controls controlsList="nodownload" loop playsinline oncontextmenu="return false" class="w-full h-full max-h-[550px] object-contain">
+                    <source id="modal-video-src" src="" type="video/mp4">
+                    Tu navegador no soporta reproducción de video.
+                </video>
+            </div>
+
+            <!-- Strategy & Details Breakdown (Right/Bottom) -->
+            <div class="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-2 text-[10px] uppercase tracking-[0.25em] text-studio-gold">
+                        <span id="modal-client" class="font-medium">CLIENTE</span>
+                        <span>&bull;</span>
+                        <span id="modal-type">COMERCIAL</span>
+                    </div>
+
+                    <h3 id="modal-title" class="font-syne text-2xl font-bold text-studio-text">Título del Proyecto</h3>
+
+                    <div class="space-y-3 pt-2 border-t border-studio-border">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-studio-muted block font-medium">Objetivo Comercial:</span>
+                            <p id="modal-objective" class="text-xs text-studio-text font-light mt-0.5"></p>
+                        </div>
+
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-studio-muted block font-medium">Estructura de Guion / Hook:</span>
+                            <p id="modal-hook" class="text-xs text-studio-text font-light mt-0.5"></p>
+                        </div>
+
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-studio-muted block font-medium">Detalles Técnicos & Edición:</span>
+                            <div id="modal-tags" class="flex flex-wrap gap-1.5 pt-1">
+                                <!-- Tags injected -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-studio-border">
+                    <a href="https://wa.me/595994362789?text=Hola%20GIANOTTX%20STUDIO%2C%20me%20gustaria%20un%20estilo%20similar%20a..." 
+                       target="_blank"
+                       class="w-full bg-studio-gold text-studio-bg font-semibold py-3 text-xs uppercase tracking-[0.2em] hover:bg-white transition-colors duration-300 flex items-center justify-center space-x-2">
+                        <span>Quiero un video como este</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Data & Logic -->
+    <script>
+        // Proyectos reales, con rutas relativas a assets/. Se completan con los datos provistos.
+        const commercialProjects = [{"id":"ac256421-a4b3-45b0-8c1a-c639a7b76eaa","title":"Pablo Consignación","category":"Comercial","hook":"Estrategia enfocada en la captación de clientes emprendedores para la reventa de productos en la modalidad de consigación utilizando ganchos comerciales de contradicción y estrategia de guionización en formato AIDA","poster":"assets/ac256421-a4b3-45b0-8c1a-c639a7b76eaa.jpg","videoUrl":""},{"id":"b570b5f3-9f49-41cb-b873-0a61b889cfef","title":"Activación de Marca Paris Store","category":"Comercial","hook":"Cobertura dinémica de activación de marca presencial. Combinación de gancho directo a cámara, cortes rápidos de montaje/experiencia de usuario y ritmo musical de alto impacto para maximizar la promoción de marca.","poster":"assets/b570b5f3-9f49-41cb-b873-0a61b889cfef.jpg","videoUrl":""},{"id":"91507d3b-d179-469d-97e0-b66d0322c9c8","title":"Make Up Social Para Bodas","category":"Comercial","hook":"Apertura con plano reflejo en espejo + narrativa visual de transformación paso a paso (piel, mirada, peinado y vestido) hasta el reveal final.","poster":"assets/91507d3b-d179-469d-97e0-b66d0322c9c8.jpg","videoUrl":"assets/novia2.mp4"},{"id":"9cb80549-3932-45b3-8804-3e9c664b9168","title":"After Movie: Anglo Run 2026","category":"Creativo","hook":"Aftermovie 23s • Speed Ramps \u0026 Slow-Mo","poster":"assets/9cb80549-3932-45b3-8804-3e9c664b9168.jpg","videoUrl":"assets/Anglorunnnedit.mp4"},{"id":"1d5e5dd9-80cb-4104-b355-f75a49014add","title":"Ambientación \u0026 Arte Floral — Jorgelina Flower","category":"Comercial","hook":"Gancho emocional en los primeros 3 segundos (\"Los buenos momentos deben ser recordados\") con presencia de marca en set, seguido de proceso artesanal (behind the scenes), recorrido fluido por la ambientación final y cierre con propuesta de valor (\"Flores frescas que llevan tu evento a otro nivel\").","poster":"assets/1d5e5dd9-80cb-4104-b355-f75a49014add.jpg","videoUrl":"assets/jorgelina_flowers.mp4"},{"id":"b8d25ffc-0b52-4b68-b3be-fd74e3608092","title":"Lexus LS 400 — Night Car Meet","category":"Creativo","hook":"Planos orbitados y detalles nocturnos sincronizados al beat en encuentro automotor, resaltando el fitment, llantas cromadas y estética VIP bajo luces artificiales.","poster":"assets/b8d25ffc-0b52-4b68-b3be-fd74e3608092.jpg","videoUrl":"assets/LF400.mp4"}];
+
+        // Los proyectos se definen en este archivo y usan archivos dentro de assets/.
+        function getProjectVideoUrl(project) { return Promise.resolve(project.videoUrl); }
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+        }
+
+        function renderProjectPlaceholders(grid) {
+            for (let index = 1; index <= 3; index++) {
+                const number = String(index).padStart(2, '0');
+                const placeholder = document.createElement('article');
+                placeholder.className = 'relative isolate overflow-hidden min-h-[360px] bg-zinc-950 border border-dashed border-studio-gold/40 p-6 flex flex-col justify-between animate-pulse';
+                placeholder.innerHTML = `
+                    <div class="absolute -right-5 -top-10 -z-10 font-syne text-[10rem] font-extrabold leading-none text-white/[0.03]">${number}</div>
+                    <div class="flex items-start justify-between gap-4">
+                        <span class="border border-studio-gold/40 bg-black/60 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-studio-gold">${number} // EN EDICIÓN</span>
+                        <span class="h-2 w-2 rounded-full bg-studio-gold shadow-[0_0_12px_rgba(212,175,55,0.8)]"></span>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="h-px w-full bg-gradient-to-r from-studio-gold/50 via-studio-gold/10 to-transparent"></div>
+                        <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">GIANOTTX STUDIO <span class="text-studio-gold/70">/ 2026</span></p>
+                        <h3 class="font-syne text-2xl font-bold uppercase tracking-tight text-zinc-300">Nuevo proyecto<br><span class="text-studio-gold/70">en preparación</span></h3>
+                        <div class="flex gap-2 pt-1"><span class="h-1 w-10 bg-studio-gold/60"></span><span class="h-1 w-5 bg-studio-gold/30"></span><span class="h-1 w-3 bg-studio-gold/15"></span></div>
+                    </div>`;
+                grid.appendChild(placeholder);
+            }
+        }
+
+        // Render commercial projects defined in this file.
+        function renderCommercial() {
+            const grid = document.getElementById('commercial-grid');
+            grid.innerHTML = '';
+
+            const projects = commercialProjects.filter(project => project.category === 'Comercial');
+            if (!projects.length) {
+                renderProjectPlaceholders(grid);
+                return;
+            }
+
+            projects.forEach(savedProject => {
+                const project = { ...savedProject, videoUrl: savedProject.videoUrl || '', client: savedProject.category, type: savedProject.category, objective: savedProject.category, tags: [...(savedProject.tags || []), ...(savedProject.metric ? [savedProject.metric] : [])] };
+                const card = document.createElement('div');
+                card.className = 'reel-card bg-studio-card border border-studio-border rounded-xs overflow-hidden cursor-pointer flex flex-col justify-between group';
+                card.onclick = () => openModal(project);
+
+                card.innerHTML = `
+                    <div class="relative aspect-[9/16] bg-black overflow-hidden">
+                        <!-- Poster Image -->
+                        <img src="${escapeHtml(project.poster)}" alt="${escapeHtml(project.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        
+                        <!-- Video Hover Preview -->
+                        <video controlsList="nodownload" oncontextmenu="return false" loop muted playsinline class="reel-video absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </video>
+
+                        <!-- Subtle Top Badge -->
+                        <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 text-[9px] uppercase tracking-widest text-studio-gold border border-studio-gold/30">
+                            ${escapeHtml(project.client)}
+                        </div>
+
+                        <!-- Hover Play Icon Overlay -->
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="w-12 h-12 rounded-full bg-studio-gold text-studio-bg flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play text-sm ml-0.5"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Information -->
+                    <div class="p-5 space-y-2 border-t border-studio-border bg-studio-card">
+                        <span class="text-[9px] uppercase tracking-[0.2em] text-studio-muted block">Reel / TikTok &bull; 9:16</span>
+                        <h3 class="font-syne text-sm font-bold text-studio-text group-hover:text-studio-gold transition-colors line-clamp-1">${escapeHtml(project.title)}</h3>
+                        <div class="flex items-center justify-between pt-2 text-[10px] text-studio-muted border-t border-studio-border/50">
+                            <span><i class="fa-solid fa-bolt text-studio-gold mr-1"></i> ${escapeHtml(project.metric || 'Alto Impacto')}</span>
+                            <span class="text-studio-text hover:underline">Ver Estrategia &rarr;</span>
+                        </div>
+                    </div>
+                `;
+
+                // Add Hover Play Events for Desktop Smoothness
+                const videoEl = card.querySelector('video');
+                getProjectVideoUrl(project).then(url => { if (!url) return; videoEl.src = url; videoEl.load(); project.videoUrl = url; }).catch(() => {});
+                card.addEventListener('mouseenter', () => {
+                    videoEl.play().catch(() => {});
+                });
+                card.addEventListener('mouseleave', () => {
+                    videoEl.pause();
+                    videoEl.currentTime = 0;
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Render creative projects defined in this file.
+        function renderCreative() {
+            const grid = document.getElementById('creative-grid');
+            grid.innerHTML = '';
+
+            const creativeProjects = commercialProjects.filter(project => project.category === 'Creativo');
+            if (!creativeProjects.length) {
+                renderProjectPlaceholders(grid);
+                return;
+            }
+
+            creativeProjects.forEach(savedProject => {
+                const project = {
+                    ...savedProject,
+                    videoUrl: savedProject.videoUrl || '',
+                    type: savedProject.category,
+                    category: savedProject.category,
+                    objective: savedProject.hook || savedProject.category,
+                    tags: [...(savedProject.tags || []), ...(savedProject.metric ? [savedProject.metric] : [])]
+                };
+                const card = document.createElement('div');
+                card.className = 'bg-studio-card border border-studio-border rounded-xs overflow-hidden cursor-pointer group hover:border-studio-gold/60 transition-all';
+                card.onclick = () => openModal(project);
+                card.innerHTML = `
+                    <div class="relative aspect-video bg-black overflow-hidden">
+                        <img src="${escapeHtml(project.poster)}" alt="${escapeHtml(project.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <video controlsList="nodownload" oncontextmenu="return false" loop muted playsinline class="reel-video absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"></video>
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors"></div>
+                        <span class="absolute top-3 left-3 bg-studio-gold/90 text-studio-bg text-[9px] font-bold uppercase tracking-widest px-2.5 py-1">CREATIVO</span>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="font-syne text-lg font-bold text-studio-text group-hover:text-studio-gold transition-colors">${escapeHtml(project.title)}</h3>
+                        <p class="text-xs text-studio-muted font-light leading-relaxed">${escapeHtml(project.hook || '')}</p>
+                        ${project.metric ? `<span class="inline-block bg-studio-bg border border-studio-border text-[9px] uppercase text-studio-muted px-2 py-0.5">${escapeHtml(project.metric)}</span>` : ''}
+                    </div>`;
+                const videoEl = card.querySelector('video');
+                getProjectVideoUrl(project).then(url => { if (!url) return; videoEl.src = url; videoEl.load(); project.videoUrl = url; }).catch(() => {});
+                card.addEventListener('mouseenter', () => videoEl.play().catch(() => {}));
+                card.addEventListener('mouseleave', () => { videoEl.pause(); videoEl.currentTime = 0; });
+                grid.appendChild(card);
+            });
+        }
+
+        // Modal Functionality
+        async function openModal(project) {
+            document.getElementById('modal-client').textContent = project.client || project.type || 'PROYECTO';
+            document.getElementById('modal-type').textContent = project.category || '9:16 REEL';
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-objective').textContent = project.objective || project.category || '';
+            document.getElementById('modal-hook').textContent = project.hook;
+
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = (project.tags || []).map(t => `
+                <span class="bg-studio-bg border border-studio-gold/30 text-studio-gold text-[10px] uppercase tracking-wider px-2.5 py-1">
+                    ${escapeHtml(t)}
+                </span>
+            `).join('');
+
+            const videoPlayer = document.getElementById('modal-video-player');
+            const videoSrc = document.getElementById('modal-video-src');
+            videoSrc.src = '';
+            try {
+                videoSrc.src = await getProjectVideoUrl(project);
+            } catch (error) {
+                videoPlayer.pause();
+            }
+            videoPlayer.load();
+
+            const modal = document.getElementById('video-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+
+            videoPlayer.play().catch(() => {});
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('video-modal');
+            const videoPlayer = document.getElementById('modal-video-player');
+            videoPlayer.pause();
+
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        // Close Modal on Backdrop Click
+        document.getElementById('video-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'video-modal') {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('contextmenu', (event) => {
+            if (event.target.closest && event.target.closest('video')) event.preventDefault();
+        }, true);
+
+        // Initialize Application
+        window.onload = function() {
+            renderCommercial();
+            renderCreative();
+        };
+    </script>
+    <!-- Floating WhatsApp quote button -->
+    <a href="https://wa.me/595994362789?text=Hola%20GIANOTTX%20STUDIO%2C%20vi%20tu%20portfolio%20y%20quiero%20cotizar%20un%20proyecto..."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Cotizar un proyecto por WhatsApp"
+       class="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full border border-studio-gold/70 bg-studio-bg text-studio-gold shadow-[0_0_20px_rgba(212,175,55,0.2)] transition-all duration-300 hover:scale-105 hover:bg-studio-gold hover:text-studio-bg hover:shadow-[0_0_28px_rgba(212,175,55,0.4)] focus:outline-none focus:ring-2 focus:ring-studio-gold focus:ring-offset-2 focus:ring-offset-studio-bg"
+       title="Cotizar por WhatsApp">
+        <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
+    </a>
+</body>
+</html>
