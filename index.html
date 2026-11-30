@@ -119,7 +119,7 @@
             </a>
 
             <!-- Navigation Links -->
-            <nav class="hidden md:flex items-center gap-x-12 text-xs uppercase tracking-[0.2em] font-medium text-studio-muted">
+            <nav class="hidden md:flex items-center space-x-8 text-xs uppercase tracking-[0.2em] font-medium text-studio-muted">
                 <a href="#comercial" class="hover:text-studio-text transition-colors">Comercial</a>
                 <a href="#creativos" class="hover:text-studio-text transition-colors">Proyectos Creativos</a>
                 <a href="#enfoque" class="hover:text-studio-text transition-colors">Estrategia</a>
@@ -189,7 +189,7 @@
         </div>
     </section>
 
-    <!-- SECTION 1: Proyectos -->
+    <!-- SECTION 1: Proyectos dinámicos del panel admin -->
     <section id="comercial" class="py-24 px-6 max-w-7xl mx-auto border-t border-studio-border">
         
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 space-y-4 md:space-y-0">
@@ -368,11 +368,101 @@
 
     <!-- JavaScript Data & Logic -->
     <script>
-        // Proyectos reales, con rutas relativas a assets/. Se completan con los datos provistos.
-        const commercialProjects = [{"id":"ac256421-a4b3-45b0-8c1a-c639a7b76eaa","title":"Pablo Consignación","category":"Comercial","hook":"Estrategia enfocada en la captación de clientes emprendedores para la reventa de productos en la modalidad de consigación utilizando ganchos comerciales de contradicción y estrategia de guionización en formato AIDA","poster":"assets/ac256421-a4b3-45b0-8c1a-c639a7b76eaa.jpg","videoUrl":""},{"id":"b570b5f3-9f49-41cb-b873-0a61b889cfef","title":"Activación de Marca Paris Store","category":"Comercial","hook":"Cobertura dinémica de activación de marca presencial. Combinación de gancho directo a cámara, cortes rápidos de montaje/experiencia de usuario y ritmo musical de alto impacto para maximizar la promoción de marca.","poster":"assets/b570b5f3-9f49-41cb-b873-0a61b889cfef.jpg","videoUrl":""},{"id":"91507d3b-d179-469d-97e0-b66d0322c9c8","title":"Make Up Social Para Bodas","category":"Comercial","hook":"Apertura con plano reflejo en espejo + narrativa visual de transformación paso a paso (piel, mirada, peinado y vestido) hasta el reveal final.","poster":"assets/91507d3b-d179-469d-97e0-b66d0322c9c8.jpg","videoUrl":"assets/novia2.mp4"},{"id":"9cb80549-3932-45b3-8804-3e9c664b9168","title":"After Movie: Anglo Run 2026","category":"Creativo","hook":"Aftermovie 23s • Speed Ramps \u0026 Slow-Mo","poster":"assets/9cb80549-3932-45b3-8804-3e9c664b9168.jpg","videoUrl":"assets/Anglorunnnedit.mp4"},{"id":"1d5e5dd9-80cb-4104-b355-f75a49014add","title":"Ambientación \u0026 Arte Floral — Jorgelina Flower","category":"Comercial","hook":"Gancho emocional en los primeros 3 segundos (\"Los buenos momentos deben ser recordados\") con presencia de marca en set, seguido de proceso artesanal (behind the scenes), recorrido fluido por la ambientación final y cierre con propuesta de valor (\"Flores frescas que llevan tu evento a otro nivel\").","poster":"assets/1d5e5dd9-80cb-4104-b355-f75a49014add.jpg","videoUrl":"assets/jorgelina_flowers.mp4"},{"id":"b8d25ffc-0b52-4b68-b3be-fd74e3608092","title":"Lexus LS 400 — Night Car Meet","category":"Creativo","hook":"Planos orbitados y detalles nocturnos sincronizados al beat en encuentro automotor, resaltando el fitment, llantas cromadas y estética VIP bajo luces artificiales.","poster":"assets/b8d25ffc-0b52-4b68-b3be-fd74e3608092.jpg","videoUrl":"assets/LF400.mp4"}];
+        // Commercial Projects Database
+        const commercialProjects = [
+            {
+                id: 1,
+                title: "Porsche GT3 RS - Cinematic B-Roll Reel",
+                client: "Automotive Luxury",
+                videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-sports-car-driving-on-a-road-at-sunset-41221-large.mp4",
+                poster: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=800&auto=format&fit=crop",
+                objective: "Generar alcance orgánico masivo para concesionaria de alta gama y posicionamiento de marca.",
+                hook: "Gancho sonoro con rugido de motor en 0.2s + primer plano Macro de escape antes de revelar el auto completo.",
+                tags: ["Retención: 82%", "Audio: Custom Engine Mix", "4K 60fps", "Color: Rec.709 Teal & Gold"]
+            },
+            {
+                id: 2,
+                title: "Urban Streetwear - Commercial Reel",
+                client: "Krono Apparel",
+                videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-young-man-walking-down-a-street-in-a-cyberpunk-city-42701-large.mp4",
+                poster: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop",
+                objective: "Impulsar ventas de nueva colección de prendas urbanas vía tienda online.",
+                hook: "Transición de ritmo veloz (Fast Cut Sync) en los primeros 1.8 segundos cambiando outfit al compás del beat.",
+                tags: ["Conversión Directa", "Fast Cut Sync", "Lut: Cold Urban", "Formato: 9:16"]
+            },
+            {
+                id: 3,
+                title: "Gym Performance - High Energy Launch",
+                client: "Apex Fitness",
+                videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-man-runs-on-a-treadmill-in-a-gym-41561-large.mp4",
+                poster: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop",
+                objective: "Captación de nuevos socios para centro deportivo de alto rendimiento.",
+                hook: "Audio A-Roll motivacional directo de 3 segundos combinado con B-Roll hiperdinámico con efectos de sonido Swoosh.",
+                tags: ["A-Roll + B-Roll", "Sound Design Heavy", "High Retention", "Format: Reels"]
+            },
+            {
+                id: 4,
+                title: "Café de Especialidad - Product Showcase",
+                client: "Aura Roast Bar",
+                videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-barista-pouring-coffee-into-a-cup-42898-large.mp4",
+                poster: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=800&auto=format&fit=crop",
+                objective: "Aumentar el tráfico presencial al local mostrando el proceso artesanal.",
+                hook: "ASMR directo del vertido de agua y molienda de grano en los primeros 2 segundos.",
+                tags: ["ASMR Audio", "Macro Shots", "Aesthetic Mood", "Format: TikTok"]
+            }
+        ];
 
-        // Los proyectos se definen en este archivo y usan archivos dentro de assets/.
-        function getProjectVideoUrl(project) { return Promise.resolve(project.videoUrl); }
+        // Proyectos publicados por defecto. Los proyectos guardados desde ADM.html
+        // reemplazan esta lista cuando localStorage contiene cambios.
+        const defaultPortfolioProjects = [
+            { id: 'default-consignacion', title: 'Consignación Pablo', client: 'Consignación Pablo', category: 'Comercial', videoUrl: 'assets/Consignacion_Pablo.mp4', poster: '', objective: 'Contenido comercial para Consignación Pablo.', hook: 'Video de presentación de vehículos.', tags: ['Video comercial'] },
+            { id: 'default-activacion', title: 'Activación Paris Store', client: 'Paris Store', category: 'Comercial', videoUrl: 'assets/Activacion_Paris_Store.mp4', poster: '', objective: 'Cobertura audiovisual de activación para Paris Store.', hook: 'Activación de marca.', tags: ['Activación'] },
+            { id: 'default-anglo-run', title: 'Anglo Run 2026', client: 'Anglo Run 2026', category: 'Comercial', videoUrl: 'assets/Anglo_Run_2026.mp4', poster: '', objective: 'Contenido audiovisual para Anglo Run 2026.', hook: 'Resumen de evento deportivo.', tags: ['Evento'] },
+            { id: 'default-makeup', title: 'Make Up Irma', client: 'Make Up Irma', category: 'Creativo', videoUrl: 'assets/Make_Up_Irma.mp4', poster: '', objective: 'Producción creativa de maquillaje.', hook: 'Beauty film.', tags: ['Beauty'] },
+            { id: 'default-jorgelina', title: 'Jorgelina Flowers', client: 'Jorgelina Flowers', category: 'Creativo', videoUrl: 'assets/jorgelina_flowers.mp4', poster: '', objective: 'Contenido creativo para Jorgelina Flowers.', hook: 'Video floral.', tags: ['Producto'] },
+            { id: 'default-lf400', title: 'LF400', client: 'LF400', category: 'Creativo', videoUrl: 'assets/LF400.mp4', poster: '', objective: 'Producción creativa LF400.', hook: 'Video de producto.', tags: ['Producto'] }
+        ];
+
+        // Lee los proyectos guardados por ADM.html.
+        const projectVideoUrls = new Map();
+
+        function getAdminProjects() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('gianottx_projects') || '[]');
+                return Array.isArray(saved) ? saved.filter(project => project && project.title && (project.videoKey || project.videoUrl) && project.poster) : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function getPortfolioProjects(category) {
+            const savedProjects = getAdminProjects();
+            const projects = savedProjects.length ? savedProjects : defaultPortfolioProjects;
+            return projects.filter(project => project.category === category);
+        }
+
+        function getProjectVideoUrl(project) {
+            if (project.videoUrl) return Promise.resolve(project.videoUrl);
+            if (projectVideoUrls.has(project.videoKey)) return Promise.resolve(projectVideoUrls.get(project.videoKey));
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open('gianottx_media', 1);
+                request.onsuccess = () => {
+                    const db = request.result;
+                    if (!db.objectStoreNames.contains('files')) { db.close(); reject(new Error('No se encontró el archivo del video.')); return; }
+                    const tx = db.transaction('files', 'readonly');
+                    const get = tx.objectStore('files').get(project.videoKey);
+                    get.onsuccess = () => {
+                        db.close();
+                        if (!get.result || !get.result.blob) { reject(new Error('No se encontró el archivo del video.')); return; }
+                        const url = URL.createObjectURL(get.result.blob);
+                        projectVideoUrls.set(project.videoKey, url);
+                        resolve(url);
+                    };
+                    get.onerror = () => { db.close(); reject(get.error); };
+                };
+                request.onerror = () => reject(request.error);
+            });
+        }
 
         function escapeHtml(value) {
             return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -399,12 +489,12 @@
             }
         }
 
-        // Render commercial projects defined in this file.
+        // Render dynamic 9:16 project cards from localStorage.
         function renderCommercial() {
             const grid = document.getElementById('commercial-grid');
             grid.innerHTML = '';
 
-            const projects = commercialProjects.filter(project => project.category === 'Comercial');
+            const projects = getPortfolioProjects('Comercial');
             if (!projects.length) {
                 renderProjectPlaceholders(grid);
                 return;
@@ -418,11 +508,10 @@
 
                 card.innerHTML = `
                     <div class="relative aspect-[9/16] bg-black overflow-hidden">
-                        <!-- Poster Image -->
-                        <img src="${escapeHtml(project.poster)}" alt="${escapeHtml(project.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        ${project.poster ? `<img src="${escapeHtml(project.poster)}" alt="${escapeHtml(project.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">` : ''}
                         
                         <!-- Video Hover Preview -->
-                        <video controlsList="nodownload" oncontextmenu="return false" loop muted playsinline class="reel-video absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <video preload="metadata" controlsList="nodownload" oncontextmenu="return false" loop muted playsinline class="reel-video absolute inset-0 w-full h-full object-cover ${project.poster ? 'opacity-0 group-hover:opacity-100' : 'opacity-100'} transition-opacity duration-500">
                         </video>
 
                         <!-- Subtle Top Badge -->
@@ -451,7 +540,11 @@
 
                 // Add Hover Play Events for Desktop Smoothness
                 const videoEl = card.querySelector('video');
-                getProjectVideoUrl(project).then(url => { if (!url) return; videoEl.src = url; videoEl.load(); project.videoUrl = url; }).catch(() => {});
+                getProjectVideoUrl(project).then(url => {
+                    videoEl.src = url;
+                    videoEl.load();
+                    project.videoUrl = url;
+                }).catch(() => {});
                 card.addEventListener('mouseenter', () => {
                     videoEl.play().catch(() => {});
                 });
@@ -464,12 +557,12 @@
             });
         }
 
-        // Render creative projects defined in this file.
+        // Render the creative showcase plus projects saved from the admin panel.
         function renderCreative() {
             const grid = document.getElementById('creative-grid');
             grid.innerHTML = '';
 
-            const creativeProjects = commercialProjects.filter(project => project.category === 'Creativo');
+            const creativeProjects = getPortfolioProjects('Creativo');
             if (!creativeProjects.length) {
                 renderProjectPlaceholders(grid);
                 return;
@@ -489,8 +582,8 @@
                 card.onclick = () => openModal(project);
                 card.innerHTML = `
                     <div class="relative aspect-video bg-black overflow-hidden">
-                        <img src="${escapeHtml(project.poster)}" alt="${escapeHtml(project.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        <video controlsList="nodownload" oncontextmenu="return false" loop muted playsinline class="reel-video absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"></video>
+                        ${project.poster ? `<img src="${escapeHtml(project.poster)}" alt="${escapeHtml(project.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">` : ''}
+                        <video preload="metadata" controlsList="nodownload" oncontextmenu="return false" loop muted playsinline class="reel-video absolute inset-0 w-full h-full object-cover ${project.poster ? 'opacity-0 group-hover:opacity-100' : 'opacity-100'} transition-opacity duration-500"></video>
                         <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors"></div>
                         <span class="absolute top-3 left-3 bg-studio-gold/90 text-studio-bg text-[9px] font-bold uppercase tracking-widest px-2.5 py-1">CREATIVO</span>
                     </div>
@@ -500,7 +593,7 @@
                         ${project.metric ? `<span class="inline-block bg-studio-bg border border-studio-border text-[9px] uppercase text-studio-muted px-2 py-0.5">${escapeHtml(project.metric)}</span>` : ''}
                     </div>`;
                 const videoEl = card.querySelector('video');
-                getProjectVideoUrl(project).then(url => { if (!url) return; videoEl.src = url; videoEl.load(); project.videoUrl = url; }).catch(() => {});
+                getProjectVideoUrl(project).then(url => { videoEl.src = url; videoEl.load(); project.videoUrl = url; }).catch(() => {});
                 card.addEventListener('mouseenter', () => videoEl.play().catch(() => {}));
                 card.addEventListener('mouseleave', () => { videoEl.pause(); videoEl.currentTime = 0; });
                 grid.appendChild(card);
@@ -558,6 +651,14 @@
         document.addEventListener('contextmenu', (event) => {
             if (event.target.closest && event.target.closest('video')) event.preventDefault();
         }, true);
+
+        // Actualiza las tarjetas si ADM.html guarda cambios en otra pestaña.
+        window.addEventListener('storage', (event) => {
+            if (event.key === 'gianottx_projects') {
+                renderCommercial();
+                renderCreative();
+            }
+        });
 
         // Initialize Application
         window.onload = function() {
