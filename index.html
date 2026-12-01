@@ -93,8 +93,8 @@
 
         .wave-card {
             opacity: 0;
-            transform: translateY(48px) scale(0.98);
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(65px) scale(0.97);
+            transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1), transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: transform, opacity;
         }
         .wave-card.is-visible {
@@ -102,10 +102,10 @@
             transform: translateY(0) scale(1);
         }
         .wave-card:hover {
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+            transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1), transform 1.15s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
         }
         .reel-card.wave-card {
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+            transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1), transform 1.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
         }
         .reel-card.wave-card:hover {
             transform: translateY(-8px) scale(1);
@@ -114,7 +114,6 @@
         @media (min-width: 1024px) {
             html {
                 scroll-behavior: smooth;
-                scroll-snap-type: y mandatory;
             }
             body > section,
             #comercial,
@@ -122,7 +121,6 @@
             #enfoque,
             footer {
                 scroll-snap-align: start;
-                scroll-snap-stop: always;
                 scroll-margin-top: 5rem;
             }
             #comercial,
@@ -583,7 +581,8 @@
                 const project = { ...savedProject, videoUrl: savedProject.videoUrl || '', client: savedProject.category, type: savedProject.category, objective: savedProject.category, tags: [...(savedProject.tags || []), ...(savedProject.metric ? [savedProject.metric] : [])] };
                 const card = document.createElement('div');
                 card.className = 'reel-card wave-card bg-studio-card border border-studio-border rounded-xs overflow-hidden cursor-pointer flex flex-col justify-between group';
-                card.style.transitionDelay = `${(index % (window.matchMedia('(max-width: 767px)').matches ? 2 : 4)) * (window.matchMedia('(max-width: 767px)').matches ? 100 : 120)}ms`;
+                const isMobile = window.matchMedia('(max-width: 767px)').matches;
+                card.style.transitionDelay = `${(index % (isMobile ? 2 : 4)) * (isMobile ? 130 : 180)}ms`;
                 card.onclick = () => openModal(project);
 
                 card.innerHTML = `
@@ -659,7 +658,8 @@
                 };
                 const card = document.createElement('div');
                 card.className = 'wave-card bg-studio-card border border-studio-border rounded-xs overflow-hidden cursor-pointer group hover:border-studio-gold/60 transition-all';
-                card.style.transitionDelay = `${(index % (window.matchMedia('(max-width: 767px)').matches ? 2 : 4)) * (window.matchMedia('(max-width: 767px)').matches ? 100 : 120)}ms`;
+                const isMobile = window.matchMedia('(max-width: 767px)').matches;
+                card.style.transitionDelay = `${(index % (isMobile ? 2 : 4)) * (isMobile ? 130 : 180)}ms`;
                 card.onclick = () => openModal(project);
                 card.innerHTML = `
                     <div class="relative aspect-video bg-black overflow-hidden">
@@ -740,6 +740,42 @@
                 renderCreative();
             }
         });
+
+        let wheelScrollCooldown = false;
+        window.addEventListener('wheel', (event) => {
+            if (window.innerWidth < 1024 || event.deltaY === 0 || event.ctrlKey) return;
+            const modal = document.getElementById('video-modal');
+            if (!modal.classList.contains('hidden') || wheelScrollCooldown) return;
+
+            const sections = [...document.querySelectorAll('body > section, #comercial, #creativos, #enfoque, footer')];
+            const sectionTops = sections.map(section => section.getBoundingClientRect().top + window.scrollY);
+            const referenceY = window.scrollY + 80;
+            let currentIndex = 0;
+            sectionTops.forEach((top, index) => {
+                if (referenceY >= top) currentIndex = index;
+            });
+
+            const currentSection = sections[currentIndex];
+            let targetIndex = currentIndex;
+            let targetTop;
+            if (event.deltaY > 0) {
+                const sectionBottom = sectionTops[currentIndex] + currentSection.offsetHeight;
+                if (window.scrollY + window.innerHeight < sectionBottom - 32) return;
+                targetIndex = currentIndex + 1;
+                if (targetIndex >= sections.length) return;
+                targetTop = Math.max(0, sectionTops[targetIndex] - 80);
+            } else {
+                const currentTop = Math.max(0, sectionTops[currentIndex] - 80);
+                if (window.scrollY > currentTop + 32 || currentIndex === 0) return;
+                targetIndex = currentIndex - 1;
+                targetTop = targetIndex === 0 ? 0 : Math.max(0, sectionTops[targetIndex] - 80);
+            }
+
+            event.preventDefault();
+            wheelScrollCooldown = true;
+            window.scrollTo({ top: targetTop, behavior: 'smooth' });
+            window.setTimeout(() => { wheelScrollCooldown = false; }, 850);
+        }, { passive: false });
 
         // Initialize Application
         window.onload = function() {
