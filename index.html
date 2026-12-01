@@ -40,15 +40,11 @@
         }
     </script>
     <style>
-        html {
-            overflow-x: hidden;
-        }
-
         body {
             background-color: #0A0A0A;
             color: #F5F5F0;
             font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
+            overflow-x: clip;
             selection-background-color: #D4AF37;
             selection-color: #0A0A0A;
         }
@@ -93,6 +89,47 @@
             transform: translateY(-8px);
             border-color: rgba(212, 175, 55, 0.5);
             box-shadow: 0 20px 40px -15px rgba(212, 175, 55, 0.15);
+        }
+
+        .wave-card {
+            opacity: 0;
+            transform: translateY(48px) scale(0.98);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, opacity;
+        }
+        .wave-card.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .wave-card:hover {
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+        }
+        .reel-card.wave-card {
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+        .reel-card.wave-card:hover {
+            transform: translateY(-8px) scale(1);
+        }
+
+        @media (min-width: 1024px) {
+            html {
+                scroll-behavior: smooth;
+                scroll-snap-type: y mandatory;
+            }
+            body > section,
+            #comercial,
+            #creativos,
+            #enfoque,
+            footer {
+                scroll-snap-align: start;
+                scroll-snap-stop: always;
+                scroll-margin-top: 5rem;
+            }
+            #comercial,
+            #creativos,
+            #enfoque {
+                min-height: calc(100vh - 5rem);
+            }
         }
 
         /* Video element cover transition */
@@ -542,10 +579,11 @@
                 return;
             }
 
-            projects.forEach(savedProject => {
+            projects.forEach((savedProject, index) => {
                 const project = { ...savedProject, videoUrl: savedProject.videoUrl || '', client: savedProject.category, type: savedProject.category, objective: savedProject.category, tags: [...(savedProject.tags || []), ...(savedProject.metric ? [savedProject.metric] : [])] };
                 const card = document.createElement('div');
-                card.className = 'reel-card bg-studio-card border border-studio-border rounded-xs overflow-hidden cursor-pointer flex flex-col justify-between group';
+                card.className = 'reel-card wave-card bg-studio-card border border-studio-border rounded-xs overflow-hidden cursor-pointer flex flex-col justify-between group';
+                card.style.transitionDelay = `${(index % (window.matchMedia('(max-width: 767px)').matches ? 2 : 4)) * (window.matchMedia('(max-width: 767px)').matches ? 100 : 120)}ms`;
                 card.onclick = () => openModal(project);
 
                 card.innerHTML = `
@@ -610,7 +648,7 @@
                 return;
             }
 
-            creativeProjects.forEach(savedProject => {
+            creativeProjects.forEach((savedProject, index) => {
                 const project = {
                     ...savedProject,
                     videoUrl: savedProject.videoUrl || '',
@@ -620,7 +658,8 @@
                     tags: [...(savedProject.tags || []), ...(savedProject.metric ? [savedProject.metric] : [])]
                 };
                 const card = document.createElement('div');
-                card.className = 'bg-studio-card border border-studio-border rounded-xs overflow-hidden cursor-pointer group hover:border-studio-gold/60 transition-all';
+                card.className = 'wave-card bg-studio-card border border-studio-border rounded-xs overflow-hidden cursor-pointer group hover:border-studio-gold/60 transition-all';
+                card.style.transitionDelay = `${(index % (window.matchMedia('(max-width: 767px)').matches ? 2 : 4)) * (window.matchMedia('(max-width: 767px)').matches ? 100 : 120)}ms`;
                 card.onclick = () => openModal(project);
                 card.innerHTML = `
                     <div class="relative aspect-video bg-black overflow-hidden">
@@ -706,6 +745,14 @@
         window.onload = function() {
             renderCommercial();
             renderCreative();
+            const waveObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.querySelectorAll('.wave-card').forEach(card => card.classList.add('is-visible'));
+                    observer.unobserve(entry.target);
+                });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('#comercial, #creativos').forEach(section => waveObserver.observe(section));
         };
     </script>
     <!-- Floating WhatsApp quote button -->
