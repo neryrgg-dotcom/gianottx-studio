@@ -92,7 +92,6 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-
         }
         @keyframes brandShimmer {
             0% { background-position: 100% 0; }
@@ -110,7 +109,7 @@
         }
         .hero-word { display: inline-block; }
         [data-hero-reveal].is-revealed { opacity: 1; transform: translateY(0); }
-                @media (prefers-reduced-motion: reduce) {
+        @media (prefers-reduced-motion: reduce) {
             .brand-shimmer { animation: none !important; background: none; color: #F5F5F0; -webkit-text-fill-color: #F5F5F0; }
             [data-hero-reveal] { opacity: 1; transform: none; transition: none; }
             .hero-title { opacity: 1; transition: none; }
@@ -254,7 +253,6 @@
                 overflow-wrap: anywhere;
             }
 
-
             .hero-stat-label {
                 font-size: 9px;
                 letter-spacing: 0.04em;
@@ -272,7 +270,7 @@
 <body class="bg-studio-bg text-studio-text antialiased bg-grid-pattern">
 
     <!-- Header -->
-        <header style="width: 100%; max-width: 100vw; overflow-x: hidden;" class="fixed top-0 left-0 right-0 z-40 bg-studio-bg/80 backdrop-blur-md border-b border-studio-border/60 transition-all duration-300">
+    <header style="width: 100%; max-width: 100vw; overflow-x: hidden;" class="fixed top-0 left-0 right-0 z-40 bg-studio-bg/80 backdrop-blur-md border-b border-studio-border/60 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
             <a href="#" class="group flex items-center space-x-2">
                 <span class="mobile-brand font-syne font-extrabold text-2xl tracking-[0.2em] text-studio-text group-hover:text-studio-gold transition-colors"><span class="brand-shimmer">GIANOTTX</span><span class="text-studio-gold font-normal">.</span></span>
@@ -340,7 +338,6 @@
 
     <!-- SECTION 1: Proyectos dinámicos del panel admin -->
     <section id="comercial" class="py-24 px-6 max-w-7xl mx-auto border-t border-studio-border">
-        
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 space-y-4 md:space-y-0">
             <div>
                 <span class="text-xs uppercase tracking-[0.3em] text-studio-gold font-medium block mb-2">// GIANOTTX STUDIO</span>
@@ -357,9 +354,8 @@
         </div>
     </section>
 
-    <!-- SECTION 2: Proyectos Personales / Creativos (Sin restricciones de Instagram) -->
+    <!-- SECTION 2: Proyectos Personales / Creativos -->
     <section id="creativos" class="py-24 px-6 max-w-7xl mx-auto border-t border-studio-border bg-studio-card/30">
-        
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 space-y-4 md:space-y-0">
             <div>
                 <div class="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.3em] text-studio-gold font-medium block mb-2">
@@ -517,17 +513,13 @@
 
     <!-- JavaScript Data & Logic -->
     <script>
-
-
-        // Proyectos publicados por defecto. Los proyectos guardados desde ADM.html
-        // reemplazan esta lista cuando localStorage contiene cambios.
         const defaultPortfolioProjects = [
-            { id: 'default-consignacion', title: 'Consignación Pablo', client: 'Consignación Pablo', category: 'Comercial', videoUrl: 'assets/Consignacion_Pablo.mp4', poster: '', objective: 'Contenido comercial para Consignación Pablo.', hook: 'Video de presentación de vehículos.', tags: ['Video comercial'] },
-            { id: 'default-activacion', title: 'Activación Paris Store', client: 'Paris Store', category: 'Comercial', videoUrl: 'assets/Activacion_Paris_Store.mp4', poster: '', objective: 'Cobertura audiovisual de activación para Paris Store.', hook: 'Activación de marca.', tags: ['Activación'] },
-            { id: 'default-anglo-run', title: 'Anglo Run 2026', client: 'Anglo Run 2026', category: 'Creativo', videoUrl: 'assets/Anglo_Run_2026.mp4', poster: '', objective: 'Contenido audiovisual para Anglo Run 2026.', hook: 'Resumen de evento deportivo.', tags: ['Evento'] },
-            { id: 'default-makeup', title: 'Make Up Irma', client: 'Make Up Irma', category: 'Comercial', videoUrl: 'assets/Make_Up_Irma.mp4', poster: '', objective: 'Producción creativa de maquillaje.', hook: 'Beauty film.', tags: ['Beauty'] },
-            { id: 'default-jorgelina', title: 'Jorgelina Flowers', client: 'Jorgelina Flowers', category: 'Comercial', videoUrl: 'assets/jorgelina_flowers.mp4', poster: '', objective: 'Contenido creativo para Jorgelina Flowers.', hook: 'Video floral.', tags: ['Producto'] },
-            { id: 'default-lf400', title: 'LF400', client: 'LF400', category: 'Creativo', videoUrl: 'assets/LF400.mp4', poster: '', objective: 'Producción creativa LF400.', hook: 'Video de producto.', tags: ['Producto'] }
+            { id: 'default-consignacion', title: 'Consignación Pablo', client: 'MODA / RETAIL', category: 'Comercial', videoUrl: 'assets/Consignacion_Pablo.mp4', poster: '', objective: 'Tráfico a tienda y ventas en punto de venta.', hook: 'Gancho de objeción / problema-solución en local comercial.', tags: ['Retail', 'Storytelling'] },
+            { id: 'default-activacion', title: 'Activación Paris Store', client: 'EVENTO / MARCA', category: 'Comercial', videoUrl: 'assets/Activacion_Paris_Store.mp4', poster: '', objective: 'Posicionamiento y cobertura de activación en vivo.', hook: 'Hook directo a cámara + dinamismo de evento.', tags: ['Activación', 'Eventos'] },
+            { id: 'default-anglo-run', title: 'Anglo Run 2026', client: 'DEPORTIVO', category: 'Creativo', videoUrl: 'assets/Anglo_Run_2026.mp4', poster: '', objective: 'Cobertura cinematográfica de evento deportivo.', hook: 'Ritmo dinámico, seguimiento en movimiento y atmósfera de carrera.', tags: ['Evento', 'Dinámico'] },
+            { id: 'default-makeup', title: 'Make Up Irma', client: 'BELLEZA', category: 'Comercial', videoUrl: 'assets/Make_Up_Irma.mp4', poster: '', objective: 'Marca personal y reservas de servicio.', hook: 'Transformación visual / Antes y Después.', tags: ['Beauty', 'Reels'] },
+            { id: 'default-jorgelina', title: 'Jorgelina Flowers', client: 'EVENTOS / DECORACIÓN', category: 'Comercial', videoUrl: 'assets/jorgelina_flowers.mp4', poster: '', objective: 'Presentación de ambientación y propuesta de marca.', hook: 'Propuesta de valor emocional + recorrido de salón.', tags: ['Eventos', 'Marca'] },
+            { id: 'default-lf400', title: 'LF400', client: 'AUTOMOTRIZ', category: 'Creativo', videoUrl: 'assets/LF400.mp4', poster: '', objective: 'B-Roll cinematográfico / Showcase automotriz.', hook: 'Atmósfera nocturna, encuadres bajos y ritmo visual.', tags: ['Automotriz', 'B-Roll'] }
         ];
 
         // Lee los proyectos guardados por ADM.html.
@@ -596,7 +588,7 @@
             }
         }
 
-        // Render dynamic 9:16 project cards from localStorage.
+        // Render dynamic 9:16 project cards
         function renderCommercial() {
             const grid = document.getElementById('commercial-grid');
             grid.innerHTML = '';
@@ -608,7 +600,7 @@
             }
 
             projects.forEach((savedProject, index) => {
-                const project = { ...savedProject, videoUrl: savedProject.videoUrl || '', client: savedProject.category, type: savedProject.category, objective: savedProject.category, tags: [...(savedProject.tags || []), ...(savedProject.metric ? [savedProject.metric] : [])] };
+                const project = { ...savedProject, videoUrl: savedProject.videoUrl || '', client: savedProject.client || savedProject.category, type: savedProject.category, objective: savedProject.objective || savedProject.category, tags: [...(savedProject.tags || []), ...(savedProject.metric ? [savedProject.metric] : [])] };
                 const card = document.createElement('div');
                 card.className = 'reel-card wave-card bg-studio-card border border-studio-border rounded-xs overflow-hidden cursor-pointer flex flex-col justify-between group';
                 const isMobile = window.matchMedia('(max-width: 767px)').matches;
@@ -647,7 +639,6 @@
                     </div>
                 `;
 
-                // Add Hover Play Events for Desktop Smoothness
                 const videoEl = card.querySelector('video');
                 getProjectVideoUrl(project).then(url => {
                     videoEl.src = url.includes('#') ? url : `${url}#t=0.5`;
@@ -666,7 +657,7 @@
             });
         }
 
-        // Render the creative showcase plus projects saved from the admin panel.
+        // Render creative showcase
         function renderCreative() {
             const grid = document.getElementById('creative-grid');
             grid.innerHTML = '';
@@ -683,7 +674,7 @@
                     videoUrl: savedProject.videoUrl || '',
                     type: savedProject.category,
                     category: savedProject.category,
-                    objective: savedProject.hook || savedProject.category,
+                    objective: savedProject.objective || savedProject.hook || savedProject.category,
                     tags: [...(savedProject.tags || []), ...(savedProject.metric ? [savedProject.metric] : [])]
                 };
                 const card = document.createElement('div');
@@ -866,6 +857,7 @@
                 window.setTimeout(() => element.classList.add('is-revealed'), delay);
             });
         });
+
         // Initialize Application
         window.onload = function() {
             renderCommercial();
