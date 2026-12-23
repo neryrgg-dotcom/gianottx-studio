@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -813,14 +813,28 @@
         }, true);
 
         async function refreshCloudProjects() {
-            if (!PortfolioCloud.isConfigured()) return;
+            if (!window.PortfolioCloud || !PortfolioCloud.isConfigured()) {
+                cloudProjects = [];
+                renderCommercial();
+                renderCreative();
+                return;
+            }
             try {
                 cloudProjects = await PortfolioCloud.listProjects();
                 renderCommercial();
                 renderCreative();
-            } catch (error) { console.error('No se pudieron cargar los proyectos de Supabase:', error); }
+            } catch (error) {
+                cloudProjects = [];
+                console.error('No se pudieron cargar los proyectos de Supabase:', error);
+                renderCommercial();
+                renderCreative();
+            }
         }
-        PortfolioCloud.subscribe(() => refreshCloudProjects());
+        try {
+            if (window.PortfolioCloud) PortfolioCloud.subscribe(() => refreshCloudProjects());
+        } catch (error) {
+            console.error('Could not activate project sync:', error);
+        }
 
         let wheelScrollCooldown = false;
         window.addEventListener('wheel', (event) => {
@@ -903,9 +917,10 @@
             });
 
             const paragraph = document.querySelector('[data-hero-paragraph]');
-            const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+            const heroTitle = document.querySelector('.hero-title');
+            const walker = paragraph ? document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT) : null;
             const textNodes = [];
-            while (walker.nextNode()) textNodes.push(walker.currentNode);
+            while (walker && walker.nextNode()) textNodes.push(walker.currentNode);
             const words = [];
             textNodes.forEach(node => {
                 const fragment = document.createDocumentFragment();
@@ -926,36 +941,58 @@
                 const delay = index * 65;
                 window.setTimeout(() => word.classList.add('is-lit'), delay);
             });
-            document.querySelector('.hero-title').classList.add('is-title-visible');
+            if (heroTitle) heroTitle.classList.add('is-title-visible');
             const brandShimmers = document.querySelectorAll('.brand-shimmer');
             brandShimmers.forEach(shimmer => shimmer.classList.add('is-shimmering'));
             const replayTitleShimmer = () => {
-                const shimmer = document.querySelector('.hero-title .brand-shimmer');
+                const shimmer = heroTitle?.querySelector('.brand-shimmer');
+                if (!shimmer) return;
                 shimmer.classList.remove('is-shimmering');
                 shimmer.style.animationDelay = '0s';
                 void shimmer.offsetWidth;
                 shimmer.classList.add('is-shimmering');
             };
-            document.querySelector('.hero-title').addEventListener('pointerenter', replayTitleShimmer);
+            heroTitle?.addEventListener('pointerenter', replayTitleShimmer);
             document.querySelectorAll('[data-hero-reveal]').forEach(element => {
                 const delay = ({ 0: 0, 4: 1000, 5: 1250 })[Number(element.dataset.heroReveal)] ?? 0;
                 window.setTimeout(() => element.classList.add('is-revealed'), delay);
             });
         });
         // Initialize Application
-        window.onload = function() {
-            renderCommercial();
-            renderCreative();
-            refreshCloudProjects();
-            const waveObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting) return;
-                    entry.target.querySelectorAll('.wave-card').forEach(card => card.classList.add('is-visible'));
-                    observer.unobserve(entry.target);
-                });
-            }, { threshold: 0.15 });
-            document.querySelectorAll('#comercial, #creativos').forEach(section => waveObserver.observe(section));
+        const revealHeroAndCards = () => {
+            document.querySelectorAll('.hero-title, [data-hero-reveal], .hero-word').forEach(element => {
+                element.style.opacity = '1';
+                element.style.filter = 'none';
+                element.style.transform = 'none';
+            });
+            document.querySelectorAll('.wave-card').forEach(card => {
+                card.classList.add('is-visible');
+                card.style.opacity = '1';
+                card.style.transform = 'none';
+            });
         };
+        window.setTimeout(revealHeroAndCards, 4000);
+        window.addEventListener('load', () => {
+            try {
+                renderCommercial();
+                renderCreative();
+                refreshCloudProjects();
+                if ('IntersectionObserver' in window) {
+                    const waveObserver = new IntersectionObserver((entries, observer) => {
+                        entries.forEach(entry => {
+                            if (!entry.isIntersecting) return;
+                            entry.target.querySelectorAll('.wave-card').forEach(card => card.classList.add('is-visible'));
+                            observer.unobserve(entry.target);
+                        });
+                    }, { threshold: 0.15 });
+                    document.querySelectorAll('#comercial, #creativos').forEach(section => waveObserver.observe(section));
+                }
+            } catch (error) {
+                console.error('No se pudo inicializar el portafolio:', error);
+            } finally {
+                revealHeroAndCards();
+            }
+        });
     </script>
     <!-- Floating WhatsApp quote button -->
     <a href="https://wa.me/595994362789?text=Hola%20GIANOTTX%20STUDIO%2C%20vi%20tu%20portfolio%20y%20quiero%20cotizar%20un%20proyecto..."
@@ -967,3 +1004,4 @@
     </a>
 </body>
 </html>
+
